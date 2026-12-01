@@ -1,17 +1,24 @@
-import styles from './App.module.scss'
+import { HashRouter, Routes, Route } from 'react-router-dom';
+import { FavoritesProvider } from './context/FavoritesContext';
+import Layout from './components/Layout/Layout';
+import HomePage from './pages/HomePage/HomePage';
+import MovieDetailsPage from './pages/MovieDetailsPage/MovieDetailsPage';
+import FavoritesPage from './pages/FavoritesPage/FavoritesPage';
 
 function App() {
   return (
-    <div className={styles.app}>
-      <header className={styles.header}>
-        <h1 className={styles.title}>ProstoTV</h1>
-        <p className={styles.subtitle}>Сервіс пошуку фільмів та серіалів</p>
-      </header>
-      <main className={styles.main}>
-        <p>Проєкт ініціалізовано. Очікується налаштування стилів та розробка MVP.</p>
-      </main>
-    </div>
+    <FavoritesProvider>
+      <HashRouter>
+        <Routes>
+          <Route path="/" element={<Layout />}>
+            <Route index element={<HomePage />} />
+            <Route path="movie/:id" element={<MovieDetailsPage />} />
+            <Route path="favorites" element={<FavoritesPage />} />
+          </Route>
+        </Routes>
+      </HashRouter>
+    </FavoritesProvider>
   );
 }
 
-export default App
+export default App;

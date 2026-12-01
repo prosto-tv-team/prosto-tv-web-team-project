@@ -1,0 +1,88 @@
+@use "../../styles/variables" as *;
+
+.container {
+  display: flex;
+  flex-direction: column;
+  gap: $space-lg;
+}
+
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: $space-md;
+}
+
+.empty {
+  background-color: $color-surface;
+  border: 1px solid $color-border;
+  border-radius: $radius-md;
+  padding: $space-xxl $space-lg;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: $space-md;
+}
+
+.muted {
+  color: $color-text-muted;
+}
+
+.primary-link {
+  background-color: $color-accent;
+  color: $color-on-accent;
+  text-decoration: none;
+  font-weight: $font-weight-bold;
+  padding: $space-sm $space-lg;
+  border-radius: $radius-sm;
+  transition: background-color $transition-fast;
+
+  &:hover {
+    background-color: $color-accent-hover;
+    color: $color-on-accent;
+  }
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(14rem, 1fr));
+  gap: $space-md;
+}
+
+.item-card {
+  background-color: $color-surface;
+  border: 1px solid $color-border;
+  border-radius: $radius-md;
+  padding: $space-md;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: $space-sm;
+}
+
+.item-title {
+  color: $color-heading;
+  text-decoration: none;
+  font-weight: $font-weight-bold;
+
+  &:hover {
+    color: $color-accent;
+  }
+}
+
+.remove-btn {
+  background-color: transparent;
+  color: $color-danger;
+  border: 1px solid $color-danger;
+  border-radius: $radius-sm;
+  padding: $space-xs $space-sm;
+  cursor: pointer;
+  font-size: $font-size-sm;
+  transition: background-color $transition-fast, color $transition-fast;
+
+  &:hover {
+    background-color: $color-danger;
+    color: $color-heading;
+  }
+}

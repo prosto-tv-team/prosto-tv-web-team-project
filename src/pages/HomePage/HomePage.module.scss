@@ -1,0 +1,49 @@
+@use "../../styles/variables" as *;
+
+.layout {
+  display: grid;
+  grid-template-columns: 14rem 1fr 14rem;
+  gap: $space-lg;
+  align-items: start;
+}
+
+.sidebar,
+.panel,
+.catalog {
+  background-color: $color-surface;
+  border: 1px solid $color-border;
+  border-radius: $radius-md;
+  padding: $space-md;
+}
+
+.section-title {
+  font-size: $font-size-lg;
+  margin-bottom: $space-sm;
+}
+
+.muted {
+  color: $color-text-muted;
+  font-size: $font-size-sm;
+}
+
+.right-column {
+  display: flex;
+  flex-direction: column;
+  gap: $space-md;
+}
+
+.search-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: $space-md;
+  padding-bottom: $space-md;
+  margin-bottom: $space-md;
+  border-bottom: 1px solid $color-border;
+}
+
+@media (width <= $bp-desktop) {
+  .layout {
+    grid-template-columns: 1fr;
+  }
+}

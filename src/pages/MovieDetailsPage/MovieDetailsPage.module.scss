@@ -1,0 +1,42 @@
+@use "../../styles/variables" as *;
+
+.container {
+  display: flex;
+  flex-direction: column;
+  gap: $space-lg;
+}
+
+.back-link {
+  color: $color-accent;
+  text-decoration: none;
+  font-weight: $font-weight-medium;
+  align-self: flex-start;
+
+  &:hover {
+    color: $color-accent-hover;
+  }
+}
+
+.card {
+  background-color: $color-surface;
+  border: 1px solid $color-border;
+  border-radius: $radius-md;
+  padding: $space-lg;
+  display: flex;
+  flex-direction: column;
+  gap: $space-md;
+}
+
+.player-slot {
+  background-color: $color-bg;
+  border: 1px dashed $color-border;
+  border-radius: $radius-md;
+  padding: $space-xxl $space-lg;
+  text-align: center;
+  color: $color-text-muted;
+}
+
+.muted {
+  color: $color-text-muted;
+  font-size: $font-size-sm;
+}

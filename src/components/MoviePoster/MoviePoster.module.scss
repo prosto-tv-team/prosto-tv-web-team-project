@@ -1,0 +1,36 @@
+@use '../../styles/variables' as *;
+
+.poster {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 2 / 3;
+  overflow: hidden;
+  background-color: $color-surface-hover;
+}
+
+.image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform $transition-base;
+}
+
+.fallback {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: $space-sm;
+  padding: $space-md;
+  text-align: center;
+  color: $color-text-muted;
+}
+
+.fallback-icon {
+  font-size: $font-size-xxl;
+}
+
+.fallback-title {
+  font-size: $font-size-sm;
+  line-height: $line-height-tight;
+}

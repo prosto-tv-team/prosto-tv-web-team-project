@@ -1,6 +1,12 @@
+import MovieGrid from '../../components/MovieGrid/MovieGrid';
+import SidePanels from '../../components/SidePanels/SidePanels';
+import { useFetch } from '../../hooks/useFetch';
+import { getTrendingMovies } from '../../mocks/tmdbMock';
 import styles from './HomePage.module.scss';
 
 function HomePage() {
+  const { data: movies, isLoading, error } = useFetch(getTrendingMovies, []);
+
   return (
     <div className={styles.layout}>
       <aside className={styles.sidebar} aria-label="Фільтри">
@@ -15,23 +21,10 @@ function HomePage() {
           <h1 className={styles['section-title']}>Каталог фільмів</h1>
           <span className={styles.muted}>Слот для пошуку та сортування</span>
         </div>
-        <p className={styles.muted}>
-          Сітка карток фільмів (MovieCard) буде підключена тут після інтеграції
-          TMDB API.
-        </p>
+        <MovieGrid movies={movies ?? []} isLoading={isLoading} error={error} />
       </section>
 
-      <aside className={styles['right-column']} aria-label="Рекомендації">
-        <div className={styles.panel}>
-          <h2 className={styles['section-title']}>Популярне</h2>
-          <p className={styles.muted}>Топ-пропозиції тижня.</p>
-        </div>
-
-        <div className={styles.panel}>
-          <h2 className={styles['section-title']}>Рекламний блок</h2>
-          <p className={styles.muted}>Тут могла б бути ваша реклама.</p>
-        </div>
-      </aside>
+      <SidePanels />
     </div>
   );
 }

@@ -1,0 +1,20 @@
+@use '../../styles/variables' as *;
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(10rem, 1fr));
+  gap: $space-md;
+}
+
+.message {
+  padding: $space-xl $space-md;
+  text-align: center;
+  color: $color-text-muted;
+}
+
+@media (width <= $bp-mobile) {
+  .grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: $space-sm;
+  }
+}

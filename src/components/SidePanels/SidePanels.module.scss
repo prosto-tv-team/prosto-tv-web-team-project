@@ -1,0 +1,42 @@
+@use '../../styles/variables' as *;
+
+.column {
+  display: flex;
+  flex-direction: column;
+  gap: $space-md;
+}
+
+.panel {
+  padding: $space-md;
+  background-color: $color-surface;
+  border: 1px solid $color-border;
+  border-radius: $radius-md;
+}
+
+.title {
+  margin-bottom: $space-sm;
+  font-size: $font-size-lg;
+}
+
+.ad {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: $space-sm;
+  min-height: 12rem;
+  text-align: center;
+  border-style: dashed;
+}
+
+.ad-label {
+  font-size: $font-size-xs;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: $color-text-muted;
+}
+
+.ad-text {
+  font-weight: $font-weight-bold;
+  color: $color-accent;
+}

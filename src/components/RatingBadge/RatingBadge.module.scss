@@ -1,0 +1,31 @@
+@use '../../styles/variables' as *;
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: $space-xs;
+  padding: 0.125rem $space-sm;
+  border-radius: $radius-round;
+  font-size: $font-size-sm;
+  font-weight: $font-weight-bold;
+  line-height: $line-height-tight;
+  color: $color-heading;
+  background-color: rgb(17 19 24 / 85%);
+  backdrop-filter: blur(4px);
+}
+
+.high {
+  color: $color-success;
+}
+
+.medium {
+  color: $color-accent;
+}
+
+.low {
+  color: $color-danger;
+}
+
+.none {
+  color: $color-text-muted;
+}

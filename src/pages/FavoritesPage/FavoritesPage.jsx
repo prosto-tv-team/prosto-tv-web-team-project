@@ -1,9 +1,10 @@
 import { Link } from 'react-router-dom';
+import MovieGrid from '../../components/MovieGrid/MovieGrid';
 import { useFavorites } from '../../context/useFavorites';
 import styles from './FavoritesPage.module.scss';
 
 function FavoritesPage() {
-  const { favorites, removeFavorite } = useFavorites();
+  const { favorites } = useFavorites();
 
   return (
     <div className={styles.container}>
@@ -22,22 +23,7 @@ function FavoritesPage() {
           </Link>
         </div>
       ) : (
-        <div className={styles.grid}>
-          {favorites.map((movie) => (
-            <article key={movie.id} className={styles['item-card']}>
-              <Link to={`/movie/${movie.id}`} className={styles['item-title']}>
-                {movie.title || `Фільм #${movie.id}`}
-              </Link>
-              <button
-                type="button"
-                className={styles['remove-btn']}
-                onClick={() => removeFavorite(movie.id)}
-              >
-                Видалити з обраного
-              </button>
-            </article>
-          ))}
-        </div>
+        <MovieGrid movies={favorites} />
       )}
     </div>
   );

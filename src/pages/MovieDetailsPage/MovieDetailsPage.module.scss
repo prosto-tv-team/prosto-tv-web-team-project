@@ -40,3 +40,163 @@
   color: $color-text-muted;
   font-size: $font-size-sm;
 }
+
+.hero {
+  display: grid;
+  grid-template-columns: 16rem 1fr;
+  gap: $space-lg;
+  align-items: start;
+}
+
+.poster {
+  border-radius: $radius-md;
+}
+
+.info {
+  display: flex;
+  flex-direction: column;
+  gap: $space-md;
+}
+
+.title {
+  font-size: $font-size-xxl;
+  line-height: $line-height-tight;
+  color: $color-heading;
+}
+
+.meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: $space-md;
+  color: $color-text-muted;
+}
+
+.genres {
+  display: flex;
+  flex-wrap: wrap;
+  gap: $space-sm;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.genre {
+  padding: $space-xs $space-sm;
+  border: 1px solid $color-border;
+  border-radius: $radius-round;
+  font-size: $font-size-sm;
+}
+
+.overview {
+  line-height: $line-height-base;
+}
+
+.favorite {
+  align-self: flex-start;
+}
+
+.section-title {
+  font-size: $font-size-lg;
+}
+
+.player {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  border-radius: $radius-md;
+  background-color: $color-bg;
+
+  iframe {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    border: 0;
+  }
+}
+
+@keyframes shimmer {
+  from {
+    opacity: 0.5;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+.skeleton {
+  display: grid;
+  grid-template-columns: 16rem 1fr;
+}
+
+.skeleton-poster,
+.skeleton-line {
+  background-color: $color-surface-hover;
+  border-radius: $radius-sm;
+  animation: shimmer 0.9s ease-in-out infinite alternate;
+}
+
+.skeleton-poster {
+  aspect-ratio: 2 / 3;
+}
+
+.skeleton-line {
+  height: 1.25rem;
+}
+
+@media (width <= $bp-tablet) {
+  .hero,
+  .skeleton {
+    grid-template-columns: 1fr;
+  }
+
+  .poster,
+  .skeleton-poster {
+    max-width: 14rem;
+    justify-self: center;
+  }
+
+  .title {
+    font-size: $font-size-xl;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .skeleton-poster,
+  .skeleton-line {
+    animation: none;
+  }
+}
+
+.layout {
+  display: grid;
+  grid-template-columns: 14rem minmax(0, 1fr) 16rem;
+  gap: $space-lg;
+  align-items: start;
+}
+
+.sidebar {
+  padding: $space-md;
+  background-color: $color-surface;
+  border: 1px solid $color-border;
+  border-radius: $radius-md;
+}
+
+@media ($bp-tablet < width <= $bp-wide) {
+  .hero {
+    grid-template-columns: 12rem 1fr;
+  }
+}
+
+@media (width <= $bp-desktop) {
+  .layout {
+    grid-template-columns: 1fr;
+  }
+
+  // На вузьких екранах спершу сам фільм, потім бічні колонки
+  .container {
+    order: -1;
+  }
+}

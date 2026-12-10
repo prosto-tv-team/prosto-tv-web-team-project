@@ -2,13 +2,12 @@
 
 .layout {
   display: grid;
-  grid-template-columns: 14rem 1fr 14rem;
+  grid-template-columns: 14rem minmax(0, 1fr) 16rem;
   gap: $space-lg;
   align-items: start;
 }
 
 .sidebar,
-.panel,
 .catalog {
   background-color: $color-surface;
   border: 1px solid $color-border;
@@ -26,11 +25,6 @@
   font-size: $font-size-sm;
 }
 
-.right-column {
-  display: flex;
-  flex-direction: column;
-  gap: $space-md;
-}
 
 .search-bar {
   display: flex;

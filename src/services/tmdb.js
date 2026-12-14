@@ -141,3 +141,61 @@ export function getImageUrl(path, size = 'w500') {
   }
   return `https://image.tmdb.org/t/p/${size}${path}`;
 }
+
+// ---- Каталог: пагінація, фільтри, сортування ----
+// TMDB віддає не більше 500 сторінок для будь-якого запиту
+const MAX_TMDB_PAGES = 500;
+const MIN_VOTES_FOR_RATING_SORT = 200;
+
+function toPage(data) {
+  return {
+    results: data.results || [],
+    totalPages: Math.min(data.total_pages || 0, MAX_TMDB_PAGES),
+  };
+}
+
+/**
+ * Каталог без пошукового запиту: фільтр за жанром і роком + сортування.
+ * @returns {Promise<{results: object[], totalPages: number}>}
+ */
+export async function discoverMovies({
+  page = 1,
+  genreId = null,
+  year = '',
+  sort = 'popularity.desc',
+} = {}) {
+  const data = await fetchFromTMDB('/discover/movie', {
+    page,
+    sort_by: sort,
+    with_genres: genreId || undefined,
+    primary_release_year: year || undefined,
+    include_adult: false,
+    // Без порогу голосів у топ за рейтингом потрапляють фільми з однією оцінкою
+    'vote_count.gte':
+      sort === 'vote_average.desc' ? MIN_VOTES_FOR_RATING_SORT : undefined,
+    // Щоб «за датою виходу» не починалось із фільмів, які ще не вийшли
+    'primary_release_date.lte':
+      sort === 'primary_release_date.desc'
+        ? new Date().toISOString().slice(0, 10)
+        : undefined,
+  });
+
+  return toPage(data);
+}
+
+/**
+ * Пошук за назвою з пагінацією. На відміну від searchMovies, порожній
+ * результат — не помилка: сторінка сама покаже «нічого не знайдено».
+ * TMDB не вміє фільтрувати пошук за жанром і сортувати його, тільки за роком.
+ * @returns {Promise<{results: object[], totalPages: number}>}
+ */
+export async function searchMoviesPage(query, page = 1, { year = '' } = {}) {
+  const data = await fetchFromTMDB('/search/movie', {
+    query: query.trim(),
+    page,
+    include_adult: false,
+    primary_release_year: year || undefined,
+  });
+
+  return toPage(data);
+}

@@ -1,0 +1,200 @@
+@use '../../styles/variables' as *;
+
+.filters {
+  display: flex;
+  flex-direction: column;
+  gap: $space-md;
+}
+
+.title {
+  font-size: $font-size-lg;
+}
+
+.panel {
+  display: flex;
+  flex-direction: column;
+  gap: $space-lg;
+}
+
+.group {
+  display: flex;
+  flex-direction: column;
+  gap: $space-sm;
+}
+
+.label {
+  font-size: $font-size-sm;
+  font-weight: $font-weight-medium;
+  color: $color-text-muted;
+}
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: $space-xs;
+}
+
+.chip {
+  padding: $space-xs $space-sm;
+  border: 1px solid $color-border;
+  border-radius: $radius-round;
+  font-family: inherit;
+  font-size: $font-size-sm;
+  color: $color-text;
+  background-color: transparent;
+  cursor: pointer;
+  transition:
+    color $transition-fast,
+    border-color $transition-fast,
+    background-color $transition-fast;
+
+  &:hover {
+    color: $color-heading;
+    border-color: $color-text-muted;
+    background-color: $color-surface-hover;
+  }
+}
+
+// Активний жанр. Селектор складений, щоб не програти :hover за специфічністю
+.chip.chip-active {
+  font-weight: $font-weight-medium;
+  color: $color-on-accent;
+  border-color: $color-accent;
+  background-color: $color-accent;
+
+  &:hover {
+    background-color: $color-accent-hover;
+    border-color: $color-accent-hover;
+  }
+}
+
+.chip-skeleton {
+  width: 4.5rem;
+  height: 1.75rem;
+  border-radius: $radius-round;
+  background-color: $color-surface-hover;
+  animation: pulse 1.2s ease-in-out infinite;
+}
+
+.error {
+  font-size: $font-size-sm;
+  color: $color-text-muted;
+}
+
+.select {
+  width: 100%;
+  padding: $space-sm 2.25rem $space-sm $space-md;
+  border: 1px solid $color-border;
+  border-radius: $radius-md;
+  font-family: inherit;
+  font-size: $font-size-sm;
+  color: $color-heading;
+  background-color: $color-surface-hover;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='m2 4 4 4 4-4' fill='none' stroke='%238b909c' stroke-width='1.5' stroke-linecap='round'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right $space-md center;
+  background-size: 0.75rem;
+  cursor: pointer;
+  appearance: none;
+  transition: border-color $transition-fast;
+
+  &:hover {
+    border-color: $color-text-muted;
+  }
+
+  &:focus-visible {
+    border-color: $color-accent;
+    outline: none;
+    box-shadow: 0 0 0 2px rgb(245 158 11 / 30%);
+  }
+}
+
+.reset {
+  align-self: flex-start;
+  padding: 0;
+  border: 0;
+  font-family: inherit;
+  font-size: $font-size-sm;
+  color: $color-accent;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+  background: none;
+  cursor: pointer;
+
+  &:hover {
+    color: $color-accent-hover;
+  }
+}
+
+// Кнопка-перемикач: видима лише на вузьких екранах
+.toggle {
+  display: none;
+  align-items: center;
+  gap: $space-sm;
+  width: 100%;
+  padding: $space-sm $space-md;
+  border: 1px solid $color-border;
+  border-radius: $radius-md;
+  font-family: inherit;
+  font-size: $font-size-base;
+  font-weight: $font-weight-medium;
+  color: $color-heading;
+  background-color: $color-surface-hover;
+  cursor: pointer;
+}
+
+.badge {
+  min-width: 1.25rem;
+  padding: 0.1rem 0.45rem;
+  border-radius: $radius-round;
+  font-size: $font-size-xs;
+  font-weight: $font-weight-bold;
+  line-height: 1.2;
+  text-align: center;
+  color: $color-on-accent;
+  background-color: $color-accent;
+}
+
+.chevron {
+  width: 0.5rem;
+  height: 0.5rem;
+  margin-left: auto;
+  border-right: 2px solid $color-text-muted;
+  border-bottom: 2px solid $color-text-muted;
+  transform: rotate(45deg);
+  transition: transform $transition-fast;
+}
+
+.chevron-open {
+  transform: rotate(-135deg);
+}
+
+@keyframes pulse {
+  50% {
+    opacity: 0.5;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .chip-skeleton {
+    animation: none;
+  }
+}
+
+@media (width <= $bp-desktop) {
+  .toggle {
+    display: flex;
+  }
+
+  .title {
+    display: none;
+  }
+
+  .panel {
+    display: none;
+
+    &.panel-open {
+      display: flex;
+    }
+  }
+}

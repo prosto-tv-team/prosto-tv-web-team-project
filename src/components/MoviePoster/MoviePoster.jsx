@@ -1,11 +1,11 @@
 import { useState } from 'react';
-import { getImageUrl } from '../../mocks/tmdbMock';
+import { getImageUrl } from '../../services/tmdb';
 import styles from './MoviePoster.module.scss';
 
 // eslint-disable-next-line react/prop-types
 function MoviePoster({ posterPath, title, size = 'w500', className = '' }) {
   const [hasError, setHasError] = useState(false);
-  const imageUrl = getImageUrl(posterPath, size);
+  const imageUrl = posterPath ? getImageUrl(posterPath, size) : null;
   const wrapperClassName = [styles.poster, className].filter(Boolean).join(' ');
 
   if (!imageUrl || hasError) {

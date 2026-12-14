@@ -10,23 +10,19 @@ import {
   getMovieDetails,
   getMovieVideos,
   getTrendingMovies,
-} from '../../mocks/tmdbMock';
-import {
-  formatRuntime,
-  getReleaseYear,
-  pickTrailerKey,
-} from '../../utils/movieFormat';
+} from '../../services/tmdb';
+import { formatRuntime, getReleaseYear } from '../../utils/movieFormat';
 import styles from './MovieDetailsPage.module.scss';
 
 const MORE_MOVIES_COUNT = 6;
 
 async function loadMovie(movieId) {
-  const [details, videos] = await Promise.all([
+  const [details, trailerKey] = await Promise.all([
     getMovieDetails(movieId),
     getMovieVideos(movieId),
   ]);
 
-  return { ...details, trailerKey: pickTrailerKey(videos) };
+  return { ...details, trailerKey };
 }
 
 function MovieDetailsPage() {

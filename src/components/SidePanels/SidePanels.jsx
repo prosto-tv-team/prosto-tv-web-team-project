@@ -1,6 +1,6 @@
 import MovieMiniList from '../MovieMiniList/MovieMiniList';
 import { useFetch } from '../../hooks/useFetch';
-import { getTrendingMovies } from '../../mocks/tmdbMock';
+import { getTrendingMovies } from '../../services/tmdb';
 import styles from './SidePanels.module.scss';
 
 const POPULAR_COUNT = 5;

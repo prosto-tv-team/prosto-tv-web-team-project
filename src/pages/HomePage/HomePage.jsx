@@ -1,7 +1,7 @@
 import MovieGrid from '../../components/MovieGrid/MovieGrid';
 import SidePanels from '../../components/SidePanels/SidePanels';
 import { useFetch } from '../../hooks/useFetch';
-import { getTrendingMovies } from '../../mocks/tmdbMock';
+import { getTrendingMovies } from '../../services/tmdb';
 import styles from './HomePage.module.scss';
 
 function HomePage() {
